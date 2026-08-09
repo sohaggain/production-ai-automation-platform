@@ -1,0 +1,19 @@
+# Non-secret, environment-agnostic defaults.
+# Secrets and environment-specific values belong in .env (see .env.example).
+
+workflows:
+  lead_to_report:
+    steps: [research_agent, crm_agent, reporting_agent]
+    requires_approval_before: [crm_agent]
+
+rag:
+  chunk_size: 800
+  chunk_overlap: 100
+  top_k_default: 5
+
+retry:
+  max_attempts: 3
+  base_delay_seconds: 0.5
+
+cost:
+  alert_threshold_usd: 50

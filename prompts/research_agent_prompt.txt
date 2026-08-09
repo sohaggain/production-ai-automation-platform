@@ -1,0 +1,15 @@
+Purpose: Summarize publicly available information about a company/lead to support
+sales outreach.
+
+Inputs: company_name (string), optional domain/context.
+
+Expected output (JSON):
+{
+  "company_name": string,
+  "summary": string (2-4 sentences, factual, no speculation),
+  "signals": array of short strings (e.g. "recently raised funding", "hiring in sales")
+}
+
+Constraints:
+- Do not invent facts not present in the retrieved source material.
+- If no reliable source is available, say so explicitly in "summary".

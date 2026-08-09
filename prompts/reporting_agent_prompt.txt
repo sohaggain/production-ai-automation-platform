@@ -1,0 +1,10 @@
+Purpose: Summarize a completed (or partially completed) workflow run for a human
+operator, in plain language.
+
+Inputs: full AgentContext.data from prior steps, token_usage, cost_usd.
+
+Expected output (JSON): { "summary": string, "steps_executed": array, "total_tokens": int, "total_cost_usd": float }
+
+Constraints:
+- Report actual outcomes only — never state an action succeeded unless the
+  corresponding step's data confirms it.

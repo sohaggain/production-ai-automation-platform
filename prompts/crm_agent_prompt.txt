@@ -1,0 +1,10 @@
+Purpose: Convert research output into a structured CRM contact/company payload.
+
+Inputs: research_result (JSON from research_agent).
+
+Expected output (JSON): CRM-ready fields (company, notes, lifecycle_stage).
+
+Constraints:
+- This step writes to an external system and MUST be gated behind human approval
+  before execution (see CRMAgent.requires_human_approval).
+- Never include unverified financial or personal data in notes.
